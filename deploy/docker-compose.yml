@@ -1,0 +1,108 @@
+version: '3.8'
+
+services:
+  # Node 1 - Bootstrap node
+  node1:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: dqueue-node1
+    command: >
+      --id=node1
+      --data-dir=/data
+      --http-addr=:8080
+      --grpc-addr=:9090
+      --peers=node2=node2:9090,node3=node3:9090
+      --bootstrap=true
+    ports:
+      - "8081:8080"
+      - "9091:9090"
+    volumes:
+      - node1-data:/data
+    networks:
+      - dqueue-net
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  # Node 2
+  node2:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: dqueue-node2
+    command: >
+      --id=node2
+      --data-dir=/data
+      --http-addr=:8080
+      --grpc-addr=:9090
+      --peers=node1=node1:9090,node3=node3:9090
+    ports:
+      - "8082:8080"
+      - "9092:9090"
+    volumes:
+      - node2-data:/data
+    networks:
+      - dqueue-net
+    depends_on:
+      - node1
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  # Node 3
+  node3:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: dqueue-node3
+    command: >
+      --id=node3
+      --data-dir=/data
+      --http-addr=:8080
+      --grpc-addr=:9090
+      --peers=node1=node1:9090,node2=node2:9090
+    ports:
+      - "8083:8080"
+      - "9093:9090"
+    volumes:
+      - node3-data:/data
+    networks:
+      - dqueue-net
+    depends_on:
+      - node1
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 3
+
+  # Example worker
+  worker:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: dqueue-worker
+    entrypoint: ["dqueue-worker"]
+    command: >
+      --server=http://node1:8080
+      --concurrency=2
+    networks:
+      - dqueue-net
+    depends_on:
+      node1:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  dqueue-net:
+    driver: bridge
+
+volumes:
+  node1-data:
+  node2-data:
+  node3-data:
