@@ -354,10 +354,16 @@ func (n *Node) Propose(ctx context.Context, command []byte) error {
 	n.pendingProposals[entry.Index] = resultCh
 	n.pendingMu.Unlock()
 
-	n.mu.Unlock()
-
-	// Trigger immediate replication
-	go n.replicateToAll()
+	// Single-node cluster: commit immediately (no peers to replicate to)
+	if len(n.peers) == 0 {
+		n.commitIndex = entry.Index
+		n.mu.Unlock()
+		n.triggerApply()
+	} else {
+		n.mu.Unlock()
+		// Trigger immediate replication to peers
+		go n.replicateToAll()
+	}
 
 	// Wait for commit or timeout
 	select {
