@@ -10,7 +10,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/alinashahid/dqueue/pkg/client"
+	"github.com/AwaisAliShahid/dqueue/pkg/client"
 	"github.com/google/uuid"
 	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"

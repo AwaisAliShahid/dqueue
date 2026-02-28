@@ -18,7 +18,7 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/alinashahid/dqueue/pkg/raft"
+	"github.com/AwaisAliShahid/dqueue/pkg/raft"
 	"github.com/rs/zerolog/log"
 )
 

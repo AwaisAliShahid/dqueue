@@ -3,8 +3,8 @@ package transport
 import (
 	"context"
 
-	"github.com/alinashahid/dqueue/pkg/raft"
-	pb "github.com/alinashahid/dqueue/proto"
+	"github.com/AwaisAliShahid/dqueue/pkg/raft"
+	pb "github.com/AwaisAliShahid/dqueue/proto"
 	"google.golang.org/grpc"
 )
 

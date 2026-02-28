@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/alinashahid/dqueue/pkg/queue"
-	"github.com/alinashahid/dqueue/pkg/raft"
+	"github.com/AwaisAliShahid/dqueue/pkg/queue"
+	"github.com/AwaisAliShahid/dqueue/pkg/raft"
 	"github.com/rs/zerolog/log"
 )
 

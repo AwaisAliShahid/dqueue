@@ -1,4 +1,4 @@
-module github.com/alinashahid/dqueue
+module github.com/AwaisAliShahid/dqueue
 
 go 1.22
 

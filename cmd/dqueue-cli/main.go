@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/alinashahid/dqueue/pkg/client"
+	"github.com/AwaisAliShahid/dqueue/pkg/client"
 )
 
 func main() {

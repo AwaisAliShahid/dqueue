@@ -5,8 +5,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/alinashahid/dqueue/pkg/raft"
-	pb "github.com/alinashahid/dqueue/proto"
+	"github.com/AwaisAliShahid/dqueue/pkg/raft"
+	pb "github.com/AwaisAliShahid/dqueue/proto"
 	"github.com/rs/zerolog/log"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
